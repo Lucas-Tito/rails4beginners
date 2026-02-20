@@ -5,6 +5,17 @@ Rails.application.routes.draw do
 
   root to: "main#index", as: :home
 
+  get "password", to: "passwords#edit", as: :edit_password
+  patch "password", to: "passwords#update"
+
+  get "sign_up", to: "registration#new", as: :sign_up
+  post "sign_up", to: "registration#create"
+  
+  get "sign_in", to: "sessions#new", as: :sign_in
+  post "sign_in", to: "sessions#create"
+  
+  delete "logout", to: "sessions#destroy"
+
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
